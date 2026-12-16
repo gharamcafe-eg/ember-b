@@ -96,9 +96,8 @@ ul,ol,dl,dd,dt{margin:0;padding:0;list-style:none}
 
 /* ---------- hero ---------- */
 .hero{position:relative}
-.hero-media{position:relative;height:56vh;min-height:330px;max-height:560px;overflow:hidden;background:#08080a}
-.hero-media img{width:100%;height:100%;object-fit:cover;object-position:center 45%}
-.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,.55) 0%,rgba(11,11,12,0) 34%,rgba(11,11,12,.72) 100%)}
+.hero-media{position:relative;height:62vh;min-height:360px;max-height:520px;overflow:hidden;background:#08080a}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:center 55%}
 .hero-type{padding:36px var(--pad) 0;position:relative;z-index:2}
 .hero-type .kicker{margin-bottom:18px}
 .hero h1{
@@ -159,22 +158,21 @@ ul,ol,dl,dd,dt{margin:0;padding:0;list-style:none}
 .filters button.on::after{background:var(--accent)}
 .dish-list{margin-top:6px}
 .dish{
-  display:grid;grid-template-columns:94px 1fr;gap:16px;align-items:start;
-  padding:18px 0;border-bottom:1px solid var(--line);
+  display:block;padding:0 0 18px;margin-bottom:26px;border-bottom:1px solid var(--line);
   animation:fade .5s var(--ease) both;
 }
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.dish-img{width:94px;height:94px;object-fit:cover;filter:saturate(.96)}
+.dish-img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;filter:saturate(.98);margin-bottom:14px;background:#111113}
 .dish-main{min-width:0}
 .dish-top{display:flex;align-items:baseline;gap:10px;justify-content:space-between}
-.dish h3{font-size:19px;font-weight:700;letter-spacing:0}
+.dish h3{font-size:21px;font-weight:700;letter-spacing:0;line-height:1.25}
 .dish .price{
   font-size:12.5px;letter-spacing:.06em;color:var(--ivory);font-variant-numeric:tabular-nums;
   white-space:nowrap;
 }
 .dish .price span{font-size:9.5px;color:var(--muted);letter-spacing:.1em;margin-inline-start:3px}
 .dish .desc{color:var(--muted);font-size:12.5px;line-height:1.7;margin-top:5px}
-.dish-actions{grid-column:2;display:flex;align-items:center;gap:8px;margin-top:8px;justify-self:start}
+.dish-actions{display:flex;align-items:center;gap:8px;margin-top:14px}
 .add{
   display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;
   border:1px solid var(--line2);font-size:12px;color:#D8D1C6;
@@ -188,6 +186,10 @@ ul,ol,dl,dd,dt{margin:0;padding:0;list-style:none}
 .fav.on svg{stroke:var(--accent);fill:var(--accent)}
 .empty{padding:46px 0;text-align:center;color:var(--muted);font-size:13.5px;display:none}
 .empty.show{display:block}
+
+/* ---------- ember band ---------- */
+.ember-band{height:150px;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ember-band img{width:100%;height:100%;object-fit:cover;object-position:center 42%;filter:saturate(1.02)}
 
 /* ---------- story ---------- */
 .story{background:var(--ink);border-top:1px solid var(--line)}
@@ -321,10 +323,9 @@ ul,ol,dl,dd,dt{margin:0;padding:0;list-style:none}
   .offer-media{height:100%;min-height:380px}
   .offer-body{padding:52px 44px;border-top:0;border-inline-start:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}
   .offer-body .btn{width:auto;align-self:flex-start}
-  .dish{grid-template-columns:104px 1fr auto;gap:20px;align-items:center;padding:24px 0}
-  .dish-img{width:104px;height:104px}
-  .dish-actions{grid-column:auto;margin-top:0}
+  .dish-img{aspect-ratio:21/9}
   .dish .desc{max-width:56ch}
+  .ember-band{height:220px}
   .story-grid{grid-template-columns:1fr 1fr;align-items:stretch}
   .story-media{height:100%;min-height:420px}
   .story-body{padding:64px 44px}
@@ -338,7 +339,6 @@ ul,ol,dl,dd,dt{margin:0;padding:0;list-style:none}
 @media (min-width:1080px){
   .hero{display:grid;grid-template-columns:1.15fr .85fr;align-items:stretch;min-height:640px}
   .hero-media{height:100%;max-height:none;min-height:0;order:1}
-  .hero-media::after{background:linear-gradient(270deg,rgba(11,11,12,.9) 0%,rgba(11,11,12,.15) 40%,rgba(11,11,12,0) 70%)}
   .hero-type{order:2;margin-top:0;padding:70px 46px 0;display:flex;flex-direction:column;justify-content:center}
   .hero h1{font-size:clamp(3.6rem,5.4vw,5.4rem)}
   .hero-actions{max-width:none}
@@ -347,9 +347,9 @@ ul,ol,dl,dd,dt{margin:0;padding:0;list-style:none}
   .search{width:340px;flex:none}
   .dish-list{display:grid;grid-template-columns:1fr 1fr;column-gap:72px}
   .dish-list .empty{grid-column:1 / -1}
-  .dish{grid-template-columns:96px 1fr auto;gap:18px;padding:22px 0}
-  .dish-img{width:96px;height:96px}
-  .dish h3{font-size:20px}
+  .dish-img{aspect-ratio:16/9}
+  .dish h3{font-size:22px}
+  .dish .desc{font-size:13px}
   .section-h h2{font-size:clamp(2.4rem,3.6vw,3.4rem)}
 }
 </style>
@@ -379,11 +379,11 @@ ul,ol,dl,dd,dt{margin:0;padding:0;list-style:none}
 
   <section class="hero">
     <div class="hero-media">
-      <img src="https://images.unsplash.com/photo-1523304973430-fde3732294ed?w=1200&h=1400&q=72&auto=format&fit=crop"
-           srcset="https://images.unsplash.com/photo-1523304973430-fde3732294ed?w=800&h=1000&q=68&auto=format&fit=crop 800w,
-                   https://images.unsplash.com/photo-1523304973430-fde3732294ed?w=1600&h=1200&q=72&auto=format&fit=crop 1600w"
+      <img src="https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=1100&h=1100&q=74&auto=format&fit=crop"
+           srcset="https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=760&h=760&q=70&auto=format&fit=crop 760w,
+                   https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=1500&h=1500&q=74&auto=format&fit=crop 1500w"
            sizes="(max-width:1080px) 100vw, 56vw"
-           alt="جمر مشتعل في شواية الفحم" fetchpriority="high" width="1200" height="1400">
+           alt="أسياخ كباب مشوية على الفحم مع بطاطس وطماطم" fetchpriority="high" width="1100" height="1100">
     </div>
     <div class="hero-type">
       <p class="kicker">مشويات ومطبخ · القاهرة</p>
@@ -444,6 +444,10 @@ ul,ol,dl,dd,dt{margin:0;padding:0;list-style:none}
       <p class="empty" id="empty">مفيش صنف بالاسم ده. جرّب كلمة تانية.</p>
     </div>
   </section>
+
+  <div class="ember-band" aria-hidden="true">
+    <img src="https://images.unsplash.com/photo-1523304973430-fde3732294ed?w=1400&h=300&q=66&auto=format&fit=crop" alt="" loading="lazy" width="1400" height="300">
+  </div>
 
   <section class="story" id="story">
     <div class="story-grid">
@@ -599,7 +603,7 @@ ul,ol,dl,dd,dt{margin:0;padding:0;list-style:none}
     list.innerHTML = items.map(function(d){
       var isFav = favs.indexOf(d.id) > -1;
       return '<li class="dish">'+
-        '<img class="dish-img" src="'+U(d.i,240,240)+'" alt="'+d.n+'" loading="lazy" width="240" height="240">'+
+        '<img class="dish-img" src="'+U(d.i,720,450)+'" srcset="'+U(d.i,480,300)+' 480w, '+U(d.i,720,450)+' 720w, '+U(d.i,1080,675)+' 1080w" sizes="(max-width:719px) 92vw, (max-width:1079px) 88vw, 42vw" alt="'+d.n+'" loading="lazy" decoding="async" width="720" height="450">'+
         '<div class="dish-main">'+
           '<div class="dish-top"><h3>'+d.n+'</h3><span class="price">'+d.p+'<span>جنيه</span></span></div>'+
           '<p class="desc">'+d.d+'</p>'+
